@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OfficeCraft - Smart Office Interior Solutions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f8f9fa;
+  color: #1a1a1a;
+  line-height: 1.7;
+}
+
+/* Navigation */
+.top-nav {
+  background: #1a1a1a;
+  padding: 15px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-family: 'Roboto', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #4a90e2;
+  letter-spacing: -1px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-menu a:hover {
+  color: #4a90e2;
+}
+
+/* Hero Section */
+.hero-section {
+  height: 85vh;
+  background: linear-gradient(135deg, rgba(26,26,26,0.85) 0%, rgba(26,26,26,0.6) 100%),
+              url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1920&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 900px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+
+.hero-content .tagline {
+  font-size: 22px;
+  margin-bottom: 40px;
+  color: #e0e0e0;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.cta-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 45px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+}
+
+.btn-primary {
+  background: #4a90e2;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+}
+
+.btn-primary:hover {
+  background: #357abd;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Sections */
+section {
+  padding: 100px 6%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.section-header h2 {
+  font-size: 46px;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.section-header p {
+  font-size: 18px;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Services Section */
+.services-section {
+  background: #fff;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.service-item {
+  background: #f8f9fa;
+  padding: 50px 40px;
+  border-left: 5px solid #4a90e2;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.service-item:hover {
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transform: translateX(10px);
+}
+
+.service-icon {
+  font-size: 48px;
+  margin-bottom: 25px;
+  display: block;
+  color: #4a90e2;
+}
+
+.service-item h3 {
+  font-size: 26px;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.service-item p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Process Section */
+.process-section {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.process-section .section-header h2 {
+  color: #fff;
+}
+
+.process-section .section-header p {
+  color: #b0b0b0;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+
+.step-number {
+  width: 60px;
+  height: 60px;
+  background: #4a90e2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 auto 25px;
+  color: #fff;
+}
+
+.process-step h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.process-step p {
+  color: #b0b0b0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Projects Gallery */
+.projects-section {
+  background: #fff;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.project-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 30px;
+}
+
+.project-info h3 {
+  font-size: 22px;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.project-info p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Benefits Section */
+.benefits-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.benefit-box {
+  background: #fff;
+  padding: 40px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+}
+
+.benefit-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.benefit-icon {
+  font-size: 42px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.benefit-box h3 {
+  font-size: 22px;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.benefit-box p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Testimonials */
+.testimonials-section {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.testimonials-section .section-header h2 {
+  color: #fff;
+}
+
+.testimonials-section .section-header p {
+  color: #b0b0b0;
+}
+
+.testimonial-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 60px;
+  border-radius: 12px;
+  border-left: 5px solid #4a90e2;
+  margin-top: 50px;
+}
+
+.testimonial-text {
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  font-style: italic;
+  color: #e0e0e0;
+}
+
+.testimonial-author {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.testimonial-role {
+  font-size: 14px;
+  color: #b0b0b0;
+  margin-top: 5px;
+}
+
+/* Contact Section */
+.contact-section {
+  background: #fff;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 60px;
+}
+
+.contact-info h3 {
+  font-size: 32px;
+  color: #1a1a1a;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.contact-detail {
+  margin-bottom: 30px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  background: #4a90e2;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.contact-text strong {
+  display: block;
+  color: #1a1a1a;
+  font-size: 16px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.contact-text p {
+  color: #666;
+  font-size: 16px;
+}
+
+.contact-form {
+  background: #f8f9fa;
+  padding: 50px;
+  border-radius: 12px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Footer */
+footer {
+  background: #1a1a1a;
+  color: #aaa;
+  padding: 50px 6%;
+  text-align: center;
+  border-top: 1px solid #333;
+}
+
+footer p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .process-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-nav {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 42px;
+  }
+  
+  .section-header h2 {
+    font-size: 36px;
+  }
+  
+  .process-steps {
+    grid-template-columns: 1fr;
+  }
+  
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="top-nav">
+  <div class="logo">OfficeCraft</div>
+  <ul class="nav-menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero-section" id="home">
+  <div class="hero-content">
+    <h1>Smart Office Interior Solutions</h1>
+    <p class="tagline">Modern • Functional • Productive Workspaces</p>
+    <div class="cta-group">
+      <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Quote</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View Projects</button>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="section-header">
+    <h2>Our Services</h2>
+    <p>Comprehensive office interior solutions tailored for modern businesses</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <span class="service-icon">🏢</span>
+      <h3>Corporate Office Interiors</h3>
+      <p>Complete interior design solutions for corporate offices, from executive suites to open workspaces. We create environments that enhance productivity and reflect your brand identity.</p>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">📐</span>
+      <h3>Workspace Planning</h3>
+      <p>Strategic space planning and layout design to maximize efficiency. We optimize every square foot for functionality, collaboration, and employee well-being.</p>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">💻</span>
+      <h3>IT & Cabling Layouts</h3>
+      <p>Professional IT infrastructure planning and cable management systems. Seamless integration of technology with aesthetic design for modern offices.</p>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🤝</span>
+      <h3>Conference Room Design</h3>
+      <p>State-of-the-art conference and meeting room designs with advanced AV integration, acoustics, and flexible seating arrangements for all meeting types.</p>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">☕</span>
+      <h3>Reception & Lobby Areas</h3>
+      <p>Impressive first impressions with thoughtfully designed reception areas that welcome clients and visitors while showcasing your company culture.</p>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🚪</span>
+      <h3>Modular Workstations</h3>
+      <p>Ergonomic and flexible workstation solutions that adapt to your team's needs. Customizable designs for various work styles and departmental requirements.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process-section">
+  <div class="section-header">
+    <h2>Our Process</h2>
+    <p>A systematic approach to delivering exceptional office interiors</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-number">1</div>
+      <h3>Consultation</h3>
+      <p>Initial meeting to understand your requirements, brand identity, and workspace goals</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">2</div>
+      <h3>Design & Planning</h3>
+      <p>Creating detailed designs, 3D visualizations, and comprehensive space plans</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">3</div>
+      <h3>Execution</h3>
+      <p>Professional installation with minimal disruption to your daily operations</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">4</div>
+      <h3>Support</h3>
+      <p>Ongoing maintenance and support to keep your workspace in perfect condition</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects-section" id="projects">
+  <div class="section-header">
+    <h2>Recent Projects</h2>
+    <p>Showcasing our expertise through successful office transformations</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80" alt="Modern Office" class="project-image">
+      <div class="project-info">
+        <h3>Tech Startup Office</h3>
+        <p>15,000 sq.ft. modern office space with collaborative zones, game areas, and flexible workstations for a growing tech company.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Corporate Office" class="project-image">
+      <div class="project-info">
+        <h3>Corporate Headquarters</h3>
+        <p>30,000 sq.ft. executive office design with premium finishes, executive suites, and impressive boardroom facilities.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80" alt="Co-working Space" class="project-image">
+      <div class="project-info">
+        <h3>Co-working Space</h3>
+        <p>Innovative shared workspace design with private pods, meeting rooms, and vibrant common areas for a modern co-working facility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits-section">
+  <div class="section-header">
+    <h2>Why Choose OfficeCraft</h2>
+    <p>Advantages that set us apart in office interior design</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-box">
+      <span class="benefit-icon">✓</span>
+      <h3>Ergonomic Designs</h3>
+      <p>Health-focused designs that prioritize employee comfort and well-being with ergonomic furniture and proper lighting</p>
+    </div>
+    <div class="benefit-box">
+      <span class="benefit-icon">⏰</span>
+      <h3>On-Time Delivery</h3>
+      <p>Commitment to deadlines with efficient project management ensuring your office is ready when promised</p>
+    </div>
+    <div class="benefit-box">
+      <span class="benefit-icon">🏆</span>
+      <h3>Corporate Grade Materials</h3>
+      <p>Premium quality materials and furniture that withstand daily use while maintaining professional appearance</p>
+    </div>
+    <div class="benefit-box">
+      <span class="benefit-icon">💰</span>
+      <h3>Cost-Effective Solutions</h3>
+      <p>Smart budgeting and value engineering without compromising on quality or design aesthetics</p>
+    </div>
+    <div class="benefit-box">
+      <span class="benefit-icon">🔧</span>
+      <h3>Project Management</h3>
+      <p>Dedicated project managers overseeing every detail from conception to completion</p>
+    </div>
+    <div class="benefit-box">
+      <span class="benefit-icon">🎨</span>
+      <h3>Custom Solutions</h3>
+      <p>Tailored designs that reflect your brand identity and meet your specific business requirements</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="section-header">
+    <h2>Client Testimonials</h2>
+    <p>What our clients say about working with OfficeCraft</p>
+  </div>
+  <div class="testimonial-card">
+    <p class="testimonial-text">"OfficeCraft transformed our workspace beyond expectations. The team understood our needs perfectly and delivered a modern, functional office that our employees love. The project was completed on time and within budget."</p>
+    <p class="testimonial-author">Rajesh Kumar</p>
+    <p class="testimonial-role">CEO, Tech Innovations Pvt. Ltd.</p>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <h2>Get In Touch</h2>
+    <p>Let's discuss your office interior requirements</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <strong>Address</strong>
+          <p>123 Business Park, Sector 18<br>Gurgaon, Haryana 122015</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <strong>Phone</strong>
+          <p>+91 XXXXXXXXXX</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-text">
+          <strong>Email</strong>
+          <p>info@officecraft.com</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕒</div>
+        <div class="contact-text">
+          <strong>Working Hours</strong>
+          <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM</p>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" required>
+      </div>
+      <div class="form-group">
+        <label>Company Name</label>
+        <input type="text">
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" required>
+      </div>
+      <div class="form-group">
+        <label>Project Type</label>
+        <select>
+          <option>Corporate Office</option>
+          <option>Co-working Space</option>
+          <option>Reception Area</option>
+          <option>Conference Room</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 OfficeCraft. All rights reserved. | Smart Office Interior Solutions</p>
+  <p>Designing productive workspaces for modern businesses</p>
+</footer>
+
+</body>
+</html>
